@@ -193,9 +193,13 @@ for idx, row in tenders_df.iterrows():
             break
 
 # WEIGHTAGE LOGIC
-tenders_df['tender_district_externalReference'].fillna('NA',inplace=True) 
-tenders_df['tender_district_title_description'].fillna('NA',inplace=True) 
-tenders_df['tender_district_location'].fillna('NA',inplace=True) 
+# NOTE: do NOT use df['col'].fillna(..., inplace=True) here. Under Copy-on-Write
+# (pandas >= 2.0, mandatory in 3.x) that is chained assignment on a copy and is a
+# silent no-op, which leaves these columns NaN. NaN != 'NA', so every tender then
+# picked up a phantom third district below and came out as CONFLICT.
+tenders_df['tender_district_externalReference'] = tenders_df['tender_district_externalReference'].fillna('NA')
+tenders_df['tender_district_title_description'] = tenders_df['tender_district_title_description'].fillna('NA')
+tenders_df['tender_district_location'] = tenders_df['tender_district_location'].fillna('NA')
 
 tenders_df['DISTRICT_FINALISED'] = ''
 

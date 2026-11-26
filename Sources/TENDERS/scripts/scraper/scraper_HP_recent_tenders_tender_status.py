@@ -2,13 +2,16 @@
 from Utils import SeleniumScrappingUtils
 import time 
 import os
+import shutil
 import warnings
 from captcha import captcha
 import pdb
 from selenium.webdriver.common.by import By
 
 from selenium import webdriver
-from selenium.webdriver.chrome.service import Service
+# Firefox's Service, not Chrome's: this drives geckodriver, and chromedriver-style
+# arguments make geckodriver exit with status 64 before the browser ever starts.
+from selenium.webdriver.firefox.service import Service
 from selenium.webdriver.firefox.options import Options
 import glob
 import pandas as pd
@@ -44,7 +47,16 @@ except:
 url = r'https://hptenders.gov.in/nicgep/app?page=WebTenderStatusLists&service=page'
 firefox_options = Options()
 firefox_options.headless = True
-service = Service(r"C:\Users\saura\anaconda3\Scripts\geckodriver.exe")
+# geckodriver is looked up on PATH so this runs on Linux/WSL and Windows alike.
+# (was hardcoded to one machine's Windows anaconda path.)
+geckodriver_path = shutil.which("geckodriver")
+if geckodriver_path is None:
+    raise SystemExit(
+        "geckodriver not found on PATH.\n"
+        "Install it from https://github.com/mozilla/geckodriver/releases "
+        "and make sure the binary is on PATH (Firefox must also be installed)."
+    )
+service = Service(geckodriver_path)
 
 #service = Service(r'.venv\Scripts\geckodriver.exe')
 #browser = WebDriver()
@@ -272,6 +284,19 @@ for tender_status_id in range(6,7):
                 SeleniumScrappingUtils.extract_vertical_table(name, sanitize_filename(f"{safe_header}_{tender_id}"), 1)
             else:
                 SeleniumScrappingUtils.extract_horizontal_table(name, sanitize_filename(f"{safe_header}_{tender_id}"), 1)
+
+        # Roll the stage-summary tables up into concatinated_csvs/ before the caller
+        # deletes them. extract_*_table writes into the CWD, and scrapeTender does
+        # remove_csvs(cwd) right after this returns - so without this the AOC tables
+        # (Awarded Value, Bidder Name, Status, Contract Date) are fetched over the
+        # network and discarded unread. Commit 483e1e06f (2025-08-16) removed this
+        # block, which is why every scrape from 2024_04 on has no award data.
+        path_to_save = "concatinated_csvs/"
+        try:
+            SeleniumScrappingUtils.concatinate_csvs(path_to_save, f"summary_{tender_id}",
+                                                    dict_tender_status[tender_status_id])
+        except (ValueError, FileNotFoundError) as e:
+            print(f"No stage summary captured for tender {tender_id}: {e}")
 
 
 

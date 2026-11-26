@@ -9,7 +9,7 @@ warnings.filterwarnings("ignore")
  #                              driver='GeoJSON')
 
 HP_VILLAGES = pd.read_csv(os.getcwd()+r'/Maps/HP_VILLAGES.csv', encoding='utf-8').dropna()
-HP_SDS = gpd.read_file(os.getcwd()+r'\Maps\hp_tehsil_final.geojson', driver='GeoJSON')
+HP_SDS = gpd.read_file(os.getcwd()+r'/Maps/hp_tehsil_final.geojson', driver='GeoJSON')
 
 #RC_HQs = list(HP_SDS[HP_SDS.HQ=='y']['revenue_ci'])
 

@@ -1,0 +1,15 @@
+object_id,ridf_tenders_awarded_value,tender_value_source,tehsil_source
+02-023-00001,31669389.0,awarded,name
+02-023-00005,36407556.0,awarded,name
+02-024-02113,68973359.0,awarded,pincode
+02-024-02121,9738359.0,awarded,name
+02-024-02128,56344555.0,awarded,mixed
+02-027-00025,22573607.3,awarded,pincode
+02-027-00032,42689130.0,awarded,pincode
+02-028-02855,13427406.0,awarded,name
+02-028-02856,48530716.0,awarded,name
+02-033-00035,29679896.0,tendered,name
+02-033-00039,28429272.0,awarded,name
+02-033-00044,27151033.0,tendered,name
+02-033-00046,64701054.0,awarded,pincode
+02-034-01706,24903443.0,awarded,pincode

@@ -72,7 +72,18 @@ for csv in csvs:
     tenders_df = input_df[(input_df.is_flood_tender=='True')&
                                     (~input_df.Department.isin(["Directorate of Agriculture and Assam Seed Corporation","Department of Handloom Textile and Sericulture"]))]
 
-    tenders_df = tenders_df.loc[tenders_df['Status']=="Accepted-AOC"]
+    # NOTE: this used to be `tenders_df.loc[tenders_df['Status']=="Accepted-AOC"]`.
+    # Dropped so that every month is classified on the same basis. Two reasons:
+    #  1) `Status` lives on the AOC stage-summary page, which the scraper has been
+    #     discarding since 483e1e06f, so it is empty from 2024_04 and the filter would
+    #     silently reduce the whole recent tail to zero flood tenders.
+    #  2) The filter is unsound even where Status exists. The scraper searches
+    #     tenderStatus=6 (AOC), so every scraped tender has been awarded - in
+    #     2024_03, 862 of 863 carry an Awarded Value. But `Status` is a *per-bidder*
+    #     field from the bid table and whichever bidder's row survives the concat is
+    #     incidental, so it reads 'Rejected-Finance' on 416 and 'Accepted-AOC' on only
+    #     289 of those same 863 genuinely-awarded tenders.
+    # See Sources/TENDERS/DIAGNOSIS_tender_values_zero.md, "Interim fix".
 
     print('Number of flood related tenders filtered: ', tenders_df.shape[0])
     if tenders_df.shape[0]==0:
@@ -96,7 +107,7 @@ for csv in csvs:
 
     # identify scheme related information
     schemes_identified = []
-    scheme_kw = {#'ridf','sdrf','sopd','cidf','ltif',
+    scheme_kw = {'ridf','sdrf','sopd','cidf','ltif',
                  'sdrf','lwss', 'ndrf', 'sdmf', 'flow irrigation scheme', 'wss', 'water supply scheme', 'r-rwbcis', 'ncap funds' }
     for idx, row in tenders_df.iterrows():
         tender_slug = row['tender_title']+' '+row['tender_externalreference']+' '+row['Work Description']

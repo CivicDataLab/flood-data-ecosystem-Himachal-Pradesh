@@ -93,7 +93,7 @@ for csv in csvs:
 
     # identify scheme related information
     schemes_identified = []
-    scheme_kw = {#'ridf','sdrf','sopd','cidf','ltif',
+    scheme_kw = {'ridf','sdrf','sopd','cidf','ltif',
                  'LWSS', 'NDRF', 'SDMF', 'Flow Irrigation Scheme', 'WSS', 'Water supply scheme', 'R-RWBCIS', 'NCAP funds' }
     for idx, row in tenders_df.iterrows():
         tender_slug = row['tender_title']+' '+row['tender_externalreference']+' '+row['Work Description']
