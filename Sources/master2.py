@@ -11,7 +11,7 @@ print(variables_data_path)
 HP_sd = gpd.read_file(os.getcwd()+ r'/Maps/hp_tehsil_final.geojson')
 #HP_sd['object_id'] = HP_sd['object_id'].astype(int)
 
-date_range = pd.date_range(start="2021-04-01", end="2026-05-31", freq='MS')
+date_range = pd.date_range(start="2021-04-01", end="2026-10-31", freq='MS')
 # Format the date values as "YYYY_MM" strings
 formatted_dates = [date.strftime('%Y_%m') for date in date_range]
 
@@ -26,12 +26,30 @@ master_df = pd.concat(dfs).reset_index(drop = True)
 master_df['district_obj'] = master_df['object_id'].str.rsplit(pat='-', n=1).str[0]
 #df = pd.DataFrame({'timeperiod': formatted_dates})
 
+# Tender variables are keyed at TEHSIL level as of 2026-08-07 (transformer.py resolves
+# the tehsil from the tender text, falling back to the Pincode), so they merge straight
+# onto object_id. Only relief_and_mitigation_sanction_value is still district-level.
+tender_variables = ['total_tender_awarded_value',
+                    'sdrf_tenders_awarded_value',
+                    'restoration_measures_tenders_awarded_value',
+                    'others_tenders_awarded_value',
+                    'immediate_measures_tenders_awarded_value',
+                    'preparedness_measures_tenders_awarded_value',
+                    ]
+# Per-fund breakdown from the tender Scheme column. A different cut from the response
+# variables above, overlapping them, so the two groups must not be added together.
+# Level values only - the data dictionary asks for _fy_cumsum on the tender variables,
+# not on the funds.
+fund_variables = ['lwss_tenders_awarded_value',
+                  'wss_tenders_awarded_value',
+                  'ridf_tenders_awarded_value',
+                  'ndrf_tenders_awarded_value',
+                  'sdmf_tenders_awarded_value',
+                  ]
+district_level_variables = {'relief_and_mitigation_sanction_value'}
+
 # Variables for model input
-monthly_variables = ['total_tender_awarded_value', 'Repair and Restoration_tenders_awarded_value',
-                     'LWSS_tenders_awarded_value', 'NDRF_tenders_awarded_value', 'SDMF_tenders_awarded_value', 'WSS_tenders_awarded_value', 
-                      'Preparedness Measures_tenders_awarded_value', 
-                      'Immediate Measures_tenders_awarded_value', 
-                      'Others_tenders_awarded_value',
+monthly_variables = [*tender_variables, *fund_variables,
                       #'Total_Animal_Washed_Away', 'Total_Animal_Affected',
                       #'Population_affected_Total', 'Crop_Area',
                       #'Male_Camp', 'Female_Camp', 'Children_Camp',
@@ -53,10 +71,17 @@ monthly_variables = ['total_tender_awarded_value', 'Repair and Restoration_tende
 
 
 for variable in monthly_variables:
+    # A fund with no awarded tender anywhere in the record produces no monthly CSV at
+    # all, so master.py never writes its master file. Carry it as an all-zero column
+    # rather than crashing, so the schema stays stable as the data grows.
+    if not os.path.exists(variables_data_path + variable + '.csv'):
+        print('no data for {} - filling with 0'.format(variable))
+        master_df[variable] = 0
+        continue
     variable_df = pd.read_csv(variables_data_path + variable + '.csv')
     #print(variable_df)
-    if variable == 'relief_and_mitigation_sanction_value':
-        # this one is at district level → rename its key to district_obj
+    if variable in district_level_variables:
+        # these are at district level → rename their key to district_obj
         variable_df = variable_df.rename(columns={'object_id': 'district_obj'})
         # dedupe in case there are multiple entries per district/time
         variable_df = variable_df.drop_duplicates(subset=['district_obj','timeperiod'])
@@ -66,14 +91,46 @@ for variable in monthly_variables:
             on=['district_obj','timeperiod'],
             how='left'
         )
+    elif variable in set(tender_variables) | set(fund_variables):
+        # Tehsil-keyed tender variables. Take only the value column: these files also
+        # carry tender_value_source / tehsil_source provenance flags, which would
+        # otherwise collide across all 11 tender variables in the merge.
+        master_df = master_df.merge(
+            variable_df.drop_duplicates(subset=['object_id','timeperiod'])[
+                ['object_id','timeperiod', variable]],
+            on=['object_id','timeperiod'],
+            how='left'
+        )
     else:
-        # your normal object_id-level merge
+        # your normal object_id-level merge (rainfall/runoff/etc. carry several
+        # value columns, so these are merged whole)
         master_df = master_df.merge(
             variable_df.drop_duplicates(subset=['object_id','timeperiod']),
             on=['object_id','timeperiod'],
             how='left'
         )
 #master_df.to_csv(os.getcwd() + r'/Sources/MASTER_VARIABLES_test.csv', index=False)
+
+# Financial-year cumulative spend (FY runs April -> March).
+# Built here on the full tehsil x month grid rather than in the transformers,
+# because the per-month variable CSVs are sparse: a month with no tender simply
+# has no row, so a cumsum taken there would skip months instead of carrying the
+# running total forward.
+cumsum_variables = [*tender_variables, 'relief_and_mitigation_sanction_value']
+master_df[cumsum_variables] = master_df[cumsum_variables].fillna(0)
+
+timeperiod_year = master_df['timeperiod'].str[:4].astype(int)
+timeperiod_month = master_df['timeperiod'].str[5:7].astype(int)
+master_df['financial_year'] = timeperiod_year.where(timeperiod_month >= 4, timeperiod_year - 1)
+
+# Sort only to make the cumsum well-defined; the assignment realigns on the index,
+# so master_df keeps its original row order.
+chronological = master_df.sort_values(['object_id', 'timeperiod'])
+for variable in cumsum_variables:
+    master_df[variable + '_fy_cumsum'] = (
+        chronological.groupby(['object_id', 'financial_year'])[variable].cumsum()
+    )
+master_df = master_df.drop(columns=['financial_year'])
 
 #Annual variables
 master_df['year'] = master_df['timeperiod'].str[:4].astype(int)

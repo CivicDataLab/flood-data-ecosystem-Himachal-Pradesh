@@ -156,11 +156,7 @@ def parse_and_format_data(year: int, start_date: str, end_date: str):
 def retrieve_subdistrict_data(year: int):
 
     for month in [
-        "01",
-        "02",
-        "03",
-        "04",
-        "05"
+        "09"
     ]:
         month_and_year_filename = "{}_{}".format(str(year), str(month))
         try:
@@ -208,7 +204,6 @@ if __name__ == "__main__":
 
     # IF the year is current year, specify start and end date
     now = datetime.now()
-
     if year == now.year:
         start_date = input("Enter start date (YYYY-MM-DD): ")
         end_date = input("Enter end date (YYYY-MM-DD): ")

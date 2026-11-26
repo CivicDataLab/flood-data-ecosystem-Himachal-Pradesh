@@ -12,7 +12,7 @@ path = os.getcwd() + "/Sources/FFS"
 stations_gdf = gpd.read_file(path + "/data/state_stations.geojson")
 
 startDate = "2018-01-01"
-endDate = "2024-04-30"
+endDate = "2026-09-30"
 
 master_df = pd.read_csv(path + "/data/station_more_details.csv")
 for stationCode in list(stations_gdf.stationCode):
@@ -24,7 +24,8 @@ for stationCode in list(stations_gdf.stationCode):
         + startDate
         + "T16:49:44.574,"
         + endDate
-        + "T16:49:44.574%22%7D%7D%7D"
+        # end of day, so the last day of the range is scraped in full
+        + "T23:59:59.999%22%7D%7D%7D"
     )
     r = requests.get(dynamic_url, verify=False)
     txt = r.json()
