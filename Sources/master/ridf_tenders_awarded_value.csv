@@ -25,6 +25,10 @@ object_id,ridf_tenders_awarded_value,tender_value_source,tehsil_source,timeperio
 02-033-00045,200969366.0,awarded,mixed,2024_03
 02-027-00026,7025643.0,awarded,name,2022_06
 02-033-00034,95785346.0,awarded,pincode,2022_06
+02-029-00067,11220599.0,awarded,pincode,2026_10
+02-032-03318,43736604.0,awarded,pincode,2026_10
+02-033-00034,102316930.0,awarded,name,2026_10
+02-033-00037,62260384.0,awarded,name,2026_10
 02-024-02123,26565288.0,awarded,name,2022_09
 02-024-02127,47047393.0,awarded,name,2022_09
 02-024-02128,26348040.0,awarded,pincode,2022_09
@@ -100,7 +104,7 @@ object_id,ridf_tenders_awarded_value,tender_value_source,tehsil_source,timeperio
 02-033-00039,38935712.0,tendered,mixed,2025_04
 02-023-00003,40821817.0,tendered,name,2025_12
 02-024-02128,6921319.0,tendered,pincode,2025_12
-02-027-00022,16529556.0,tendered,pincode,2025_12
+02-033-00045,16529556.0,tendered,name,2025_12
 02-024-02113,31863584.0,tendered,pincode,2024_05
 02-024-02119,35591572.0,awarded,pincode,2022_01
 02-029-00066,14553308.0,awarded,name,2022_01
