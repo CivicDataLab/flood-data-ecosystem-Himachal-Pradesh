@@ -10,9 +10,9 @@ object_id,total_tender_awarded_value,tender_value_source,tehsil_source
 02-024-02123,66291652.0,awarded,mixed
 02-024-02126,3955564.0,awarded,name
 02-024-02128,55403544.0,awarded,mixed
-02-026-00011,3121472.0,awarded,mixed
+02-026-00011,4400515.0,awarded,name
 02-026-00014,15384757.0,awarded,name
-02-026-00016,12771734.21,awarded,mixed
+02-026-00016,12310150.21,awarded,mixed
 02-026-00017,1312471.0,awarded,name
 02-027-00020,10165772.0,awarded,pincode
 02-027-00023,28597743.0,awarded,mixed
@@ -38,11 +38,10 @@ object_id,total_tender_awarded_value,tender_value_source,tehsil_source
 02-031-00063,1399858.0,awarded,name
 02-031-00064,47814955.0,awarded,pincode
 02-032-00048,2407231.0,awarded,mixed
-02-032-00050,1896778.0,awarded,pincode
 02-032-00052,2794170.0,awarded,pincode
 02-032-00053,2768338.0,awarded,mixed
 02-032-00055,195736.0,awarded,name
-02-032-01637,12825266.0,awarded,mixed
+02-032-01637,14722044.0,awarded,mixed
 02-032-03318,4803796.0,awarded,pincode
 02-033-00034,920479.0,awarded,name
 02-033-00035,15271485.0,awarded,name
@@ -52,6 +51,6 @@ object_id,total_tender_awarded_value,tender_value_source,tehsil_source
 02-033-00041,11561863.0,awarded,mixed
 02-033-00043,1385836.0,awarded,pincode
 02-033-00044,12072098.0,awarded,mixed
-02-033-00045,187935727.13,awarded,mixed
-02-033-00046,10903428.0,awarded,pincode
+02-033-00045,191692329.13,awarded,mixed
+02-033-00046,7146826.0,awarded,pincode
 02-033-00047,4539990.0,awarded,name

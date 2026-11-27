@@ -7,6 +7,7 @@ object_id,restoration_measures_tenders_awarded_value,tender_value_source,tehsil_
 02-024-02119,1191130.0,awarded,name
 02-024-02121,6208060.0,awarded,name
 02-024-02122,880431.0,awarded,name
+02-024-02123,8902925.0,awarded,name
 02-024-02127,1222960.0,awarded,name
 02-025-02401,73050372.0,awarded,name
 02-026-00016,38752138.0,mixed,mixed
@@ -33,5 +34,5 @@ object_id,restoration_measures_tenders_awarded_value,tender_value_source,tehsil_
 02-033-00038,1532434.0,tendered,name
 02-033-00042,7923115.0,awarded,name
 02-033-00044,3571769.0,awarded,name
-02-033-00045,9587681.0,awarded,mixed
+02-033-00045,684756.0,awarded,pincode
 02-033-00047,45931975.0,mixed,name

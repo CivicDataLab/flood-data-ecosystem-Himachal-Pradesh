@@ -29,10 +29,10 @@ object_id,others_tenders_awarded_value,tender_value_source,tehsil_source
 02-031-00062,15389343.0,tendered,mixed
 02-031-00063,1099198.0,tendered,name
 02-031-00064,174944.0,tendered,name
-02-032-00050,646800.0,tendered,mixed
+02-032-00050,199500.0,tendered,name
 02-032-00052,320111.0,tendered,pincode
 02-032-00055,1602498.0,tendered,pincode
-02-032-01637,841001.0,tendered,name
+02-032-01637,1288301.0,tendered,name
 02-033-00035,121695.0,tendered,name
 02-033-00037,7949705.0,tendered,mixed
 02-033-00039,156402.0,tendered,name

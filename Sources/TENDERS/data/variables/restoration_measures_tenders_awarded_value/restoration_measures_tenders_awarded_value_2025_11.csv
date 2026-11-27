@@ -5,7 +5,7 @@ object_id,restoration_measures_tenders_awarded_value,tender_value_source,tehsil_
 02-023-00004,23060184.0,tendered,pincode
 02-023-00005,6223881.0,tendered,mixed
 02-023-00007,1770049.0,tendered,pincode
-02-024-02110,6685831.0,tendered,mixed
+02-024-02110,823474.0,tendered,mixed
 02-024-02111,194274.0,tendered,name
 02-024-02116,7664544.0,tendered,name
 02-024-02119,1028001.0,tendered,pincode
@@ -23,7 +23,7 @@ object_id,restoration_measures_tenders_awarded_value,tender_value_source,tehsil_
 02-026-00015,1120990.0,tendered,name
 02-026-00016,47513721.0,tendered,mixed
 02-026-00017,1979851.0,tendered,mixed
-02-027-00020,6722368.0,tendered,pincode
+02-027-00020,6295008.0,tendered,pincode
 02-027-00022,5762538.0,tendered,pincode
 02-027-00023,255000.0,tendered,pincode
 02-027-00024,10508003.0,tendered,mixed
@@ -31,7 +31,7 @@ object_id,restoration_measures_tenders_awarded_value,tender_value_source,tehsil_
 02-027-00026,1635908.0,tendered,name
 02-027-00027,3876236.0,tendered,pincode
 02-027-00028,1680190.0,tendered,name
-02-027-00029,12583406.0,tendered,mixed
+02-027-00029,18445763.0,tendered,mixed
 02-027-00031,5378087.0,tendered,mixed
 02-027-03430,1169946.0,tendered,name
 02-028-02854,6886015.0,tendered,mixed
@@ -52,10 +52,10 @@ object_id,restoration_measures_tenders_awarded_value,tender_value_source,tehsil_
 02-031-00061,369000.0,tendered,name
 02-031-00064,5986327.0,tendered,pincode
 02-032-00048,1083932.0,tendered,name
-02-032-00050,5890911.0,tendered,pincode
 02-032-00053,13018864.0,tendered,mixed
 02-032-00055,741220.0,tendered,name
 02-032-00056,1848976.0,tendered,name
+02-032-01637,5890911.0,tendered,name
 02-033-00035,4813600.0,tendered,name
 02-033-00036,35744453.0,tendered,pincode
 02-033-00037,2662449.0,tendered,mixed
@@ -64,7 +64,7 @@ object_id,restoration_measures_tenders_awarded_value,tender_value_source,tehsil_
 02-033-00041,10825402.0,tendered,pincode
 02-033-00043,3621643.0,tendered,name
 02-033-00044,9178857.0,tendered,mixed
-02-033-00045,6313204.0,tendered,mixed
+02-033-00045,6740564.0,tendered,mixed
 02-033-00047,150700.0,tendered,name
 02-034-00010,691028.0,tendered,pincode
 02-034-01703,178000.0,tendered,pincode

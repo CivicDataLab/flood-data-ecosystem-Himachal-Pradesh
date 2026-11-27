@@ -4,6 +4,7 @@ object_id,restoration_measures_tenders_awarded_value,tender_value_source,tehsil_
 02-023-00003,12880599.0,awarded,name
 02-023-00004,4502137.0,awarded,pincode
 02-023-00005,6943323.0,awarded,name
+02-023-00008,2962827.0,awarded,name
 02-024-02110,1088626.0,awarded,mixed
 02-024-02111,1504833.0,awarded,name
 02-024-02116,14728075.0,awarded,mixed
@@ -18,7 +19,7 @@ object_id,restoration_measures_tenders_awarded_value,tender_value_source,tehsil_
 02-024-02126,333480.0,awarded,name
 02-024-02127,4803187.4,awarded,name
 02-024-02128,3049764.0,awarded,mixed
-02-024-02130,14890568.0,awarded,name
+02-024-02130,11927741.0,awarded,name
 02-024-02131,1982720.0,awarded,name
 02-025-00017,2978052.0,awarded,name
 02-026-00011,4853609.0,awarded,mixed
@@ -30,7 +31,7 @@ object_id,restoration_measures_tenders_awarded_value,tender_value_source,tehsil_
 02-026-00017,809456.0,awarded,pincode
 02-027-00018,261835.0,awarded,pincode
 02-027-00019,451117.0,awarded,name
-02-027-00020,5738057.0,awarded,pincode
+02-027-00020,4576724.0,awarded,pincode
 02-027-00022,175274.0,awarded,name
 02-027-00023,4690976.0,awarded,pincode
 02-027-00024,901372.3400000001,awarded,pincode
@@ -73,7 +74,7 @@ object_id,restoration_measures_tenders_awarded_value,tender_value_source,tehsil_
 02-033-00042,11451192.0,awarded,pincode
 02-033-00043,2440078.0,awarded,name
 02-033-00044,4965102.0,awarded,mixed
-02-033-00045,57174173.67,awarded,mixed
+02-033-00045,58335506.67,awarded,mixed
 02-033-00046,10342781.0,awarded,pincode
 02-033-00047,6083901.0,awarded,mixed
 02-034-00010,5224051.0,awarded,pincode

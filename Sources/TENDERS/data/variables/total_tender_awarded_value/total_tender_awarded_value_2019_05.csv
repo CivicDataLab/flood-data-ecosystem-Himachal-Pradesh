@@ -9,6 +9,7 @@ object_id,total_tender_awarded_value,tender_value_source,tehsil_source
 02-024-02119,8766598.0,mixed,mixed
 02-024-02121,7694062.0,awarded,name
 02-024-02122,7328781.0,awarded,name
+02-024-02123,8902925.0,awarded,name
 02-024-02124,701325.0,tendered,name
 02-024-02127,15884500.0,mixed,name
 02-024-02128,13292001.0,mixed,mixed
@@ -57,7 +58,7 @@ object_id,total_tender_awarded_value,tender_value_source,tehsil_source
 02-033-00042,23645818.0,mixed,name
 02-033-00043,39369544.0,mixed,name
 02-033-00044,35464331.0,awarded,mixed
-02-033-00045,91472422.0,awarded,mixed
+02-033-00045,82569497.0,awarded,mixed
 02-033-00047,55176730.0,mixed,mixed
 02-034-00010,2425665.0,awarded,name
 02-034-01706,6691195.0,mixed,name

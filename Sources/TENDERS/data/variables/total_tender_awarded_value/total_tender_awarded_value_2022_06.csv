@@ -15,7 +15,7 @@ object_id,total_tender_awarded_value,tender_value_source,tehsil_source
 02-027-00025,63865123.0,awarded,pincode
 02-027-00026,7025643.0,awarded,name
 02-027-00027,2445189.01,awarded,name
-02-027-00032,413422021.46,awarded,pincode
+02-027-00032,410461009.46,awarded,pincode
 02-028-02858,26351315.759999998,awarded,mixed
 02-028-02859,6929982.93,awarded,name
 02-029-00065,961493.0,awarded,name
@@ -41,6 +41,6 @@ object_id,total_tender_awarded_value,tender_value_source,tehsil_source
 02-033-00041,36799550.0,awarded,pincode
 02-033-00043,715674.0,awarded,name
 02-033-00044,51424622.0,mixed,mixed
-02-033-00045,79932326.0,mixed,mixed
-02-033-00046,35139160.0,mixed,pincode
+02-033-00045,87603329.0,mixed,mixed
+02-033-00046,30429169.0,awarded,pincode
 02-033-00047,5491372.0,awarded,name

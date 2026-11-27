@@ -3,7 +3,7 @@ object_id,preparedness_measures_tenders_awarded_value,tender_value_source,tehsil
 02-024-02122,610653.0,tendered,name
 02-024-02123,3147475.0,tendered,name
 02-024-02128,26163906.0,tendered,mixed
-02-027-00022,7472785.0,tendered,pincode
+02-027-00022,1050944.0,tendered,pincode
 02-027-00029,1128322.0,tendered,name
 02-028-02857,8478031.0,tendered,name
 02-028-02859,8755709.0,tendered,name
@@ -15,3 +15,4 @@ object_id,preparedness_measures_tenders_awarded_value,tender_value_source,tehsil
 02-033-00035,4707638.0,tendered,name
 02-033-00038,2016709.0,tendered,name
 02-033-00039,4611064.0,tendered,name
+02-033-00045,6421841.0,tendered,name
