@@ -28,11 +28,30 @@ master_df = pd.concat(dfs).reset_index(drop=True)
 master_df['district_obj'] = master_df['object_id'].str.rsplit(pat='-', n=1).str[0]
 
 # --- Monthly variables ---
+# Tender variables and the relief sanction value are aggregated at DISTRICT level,
+# so they merge on district_obj and broadcast to every tehsil in the district.
+tender_variables = [
+    'total_tender_awarded_value',
+    'sdrf_tenders_awarded_value',
+    'restoration_measures_tenders_awarded_value',
+    'others_tenders_awarded_value',
+    'immediate_measures_tenders_awarded_value',
+    'preparedness_measures_tenders_awarded_value',
+]
+# Per-fund breakdown from the tender Scheme column. A different cut from the response
+# variables above, overlapping them, so the two groups must not be added together.
+fund_variables = [
+    'lwss_tenders_awarded_value',
+    'wss_tenders_awarded_value',
+    'ridf_tenders_awarded_value',
+    'ndrf_tenders_awarded_value',
+    'sdmf_tenders_awarded_value',
+]
+district_level_variables = (set(tender_variables) | set(fund_variables)
+                            | {'relief_and_mitigation_sanction_value'})
+
 monthly_variables = [
-    'total_tender_awarded_value', 'Repair and Restoration_tenders_awarded_value',
-    'LWSS_tenders_awarded_value', 'NDRF_tenders_awarded_value', 'SDMF_tenders_awarded_value',
-    'WSS_tenders_awarded_value', 'Preparedness Measures_tenders_awarded_value',
-    'Immediate Measures_tenders_awarded_value', 'Others_tenders_awarded_value',
+    *tender_variables, *fund_variables,
     'rainfall', 'runoff', 'inundation', 'structure_lost', 'health_centres_lost', 'health_amount',
     'internalwatersupply', 'electricwires', 'Electricpoles', 'Roadlength', 'streetlights',
     'person_dead', 'person_major_injury', 'schools_damaged', 'economic_loss',
@@ -41,7 +60,7 @@ monthly_variables = [
 
 for variable in monthly_variables:
     variable_df = pd.read_csv(os.path.join(variables_data_path, f"{variable}.csv"))
-    if variable == 'relief_and_mitigation_sanction_value':
+    if variable in district_level_variables:
         # district-level monthly → merge on district_obj + timeperiod
         variable_df = variable_df.rename(columns={'object_id': 'district_obj'})
         variable_df = variable_df.drop_duplicates(subset=['district_obj', 'timeperiod'])

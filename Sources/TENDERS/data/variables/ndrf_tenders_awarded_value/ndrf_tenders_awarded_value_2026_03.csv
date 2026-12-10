@@ -1,0 +1,5 @@
+object_id,ndrf_tenders_awarded_value,tender_value_source,tehsil_source
+02-024-02123,409289.0,tendered,name
+02-026-00013,551488.0,tendered,pincode
+02-027-00024,384297.0,tendered,pincode
+02-027-00031,437853.0,tendered,name

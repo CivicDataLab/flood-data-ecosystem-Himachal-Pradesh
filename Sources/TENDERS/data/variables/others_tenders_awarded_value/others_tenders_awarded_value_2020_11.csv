@@ -1,0 +1,16 @@
+object_id,others_tenders_awarded_value,tender_value_source,tehsil_source
+02-024-02110,4161492.0,awarded,pincode
+02-024-02114,710744.0,awarded,pincode
+02-028-02858,0.0,awarded,name
+02-029-00065,1430550.0,awarded,name
+02-031-00058,11397628.0,awarded,name
+02-031-00059,3982805.0,awarded,name
+02-031-00061,2196961.0,awarded,name
+02-031-00062,15932532.0,awarded,mixed
+02-031-00064,4763763.0,awarded,name
+02-032-00048,4118280.0,awarded,name
+02-032-00051,1407906.0,awarded,name
+02-032-00055,8343649.0,mixed,mixed
+02-032-01637,1256974.0,awarded,name
+02-033-00043,19019895.0,tendered,name
+02-033-00045,644069.0,awarded,name
