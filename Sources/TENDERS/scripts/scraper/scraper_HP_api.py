@@ -647,9 +647,11 @@ def main(argv=None):
     t0 = time.time()
 
     for status in statuses:
-        listed, total = list_tenders(client, status, from_date, to_date, args.page_size)
+        all_listed, total = list_tenders(client, status, from_date, to_date, args.page_size)
+        listed = all_listed[: args.max_tenders] if args.max_tenders else all_listed
         if args.max_tenders:
-            listed = listed[: args.max_tenders]
+            print(f"[{status}] --max-tenders {args.max_tenders}: processing {len(listed)} "
+                  f"of {len(all_listed)} listed tenders")
 
         todo = []
         for row in listed:
@@ -687,12 +689,25 @@ def main(argv=None):
                     rate = done / max(time.time() - t0, 1e-6)
                     print(f"  [{status}] {done}/{len(todo)} fetched ({rate:.1f}/s), {len(failures)} failed")
 
+        on_disk = sum(
+            (out_dir / f"final_{safe_name(r['tenderId'])}.csv").exists() for r in all_listed
+        )
         manifest = {
             "status": status, "from_date": from_date, "to_date": to_date,
-            "portal_count": total, "listed": len(listed), "fetched": len(todo) - len(failures),
+            "portal_count": total,                 # what the portal says exists
+            "listed": len(all_listed),             # what paging actually returned
+            "max_tenders": args.max_tenders,       # cap for this run (null = none)
+            "selected": len(listed),               # tenders this run worked on
+            "already_on_disk": len(listed) - len(todo),
+            "fetched_this_run": len(todo) - len(failures),
+            "failed_this_run": len(failures),
+            "on_disk_total": on_disk,              # listed tenders that now have a CSV
+            "complete": on_disk == total and len(all_listed) == total,
             "failures": failures, "scraped_on": scraped_on,
             "tenders": [{"tenderId": r["tenderId"], "workItemId": r["id"],
-                         "tenderStage": r.get("tenderStage")} for r in listed],
+                         "tenderStage": r.get("tenderStage"),
+                         "on_disk": (out_dir / f"final_{safe_name(r['tenderId'])}.csv").exists()}
+                        for r in all_listed],
         }
         mpath = manifest_dir / f"{folder}_{safe_name(status)}.json"
         mpath.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -700,7 +715,8 @@ def main(argv=None):
         if failures:
             print(f"[{status}] {len(failures)} tenders failed - rerun the same command to retry them "
                   f"(see {mpath}).")
-        print(f"[{status}] done -> {out_dir}")
+        print(f"[{status}] done -> {out_dir}  ({on_disk}/{total} of the portal's tenders on disk"
+              f"{'' if manifest['complete'] else ', INCOMPLETE'})")
 
     print(f"Finished in {time.time() - t0:.0f}s")
 

@@ -25,6 +25,28 @@ directly instead of driving a browser with Selenium.
 As with the old scraper, the date range filters on the date the tender reached
 its current stage (for AOC: the award date), not on the publish date.
 
+## Manifest
+
+Every run writes `scraped_recent_tenders/manifests/<YYYY_MM>_<status>.json`.
+Check it before concatenating a month:
+
+| Field | Meaning |
+|---|---|
+| `portal_count` | How many tenders the portal says match the search |
+| `listed` | How many tenders paging actually returned |
+| `max_tenders` | The `--max-tenders` cap for this run (`null` = no cap) |
+| `selected` | Tenders this run worked on (`listed`, or the cap) |
+| `already_on_disk` | Selected tenders skipped because their CSV already existed |
+| `fetched_this_run` / `failed_this_run` | Results of this run's detail calls |
+| `on_disk_total` | Listed tenders that now have a CSV, from any run |
+| `complete` | `true` only when `listed` and `on_disk_total` both equal `portal_count` |
+| `failures` | Tender ID, workItemId and error for each failure in this run |
+| `tenders` | Every listed tender, with an `on_disk` flag |
+
+The run also ends with a line like `(1363/1365 of the portal's tenders on disk,
+INCOMPLETE)`. Rerun the same command to fetch whatever is missing; tenders that
+already have a CSV are skipped.
+
 ## Captcha
 
 The portal asks for a captcha on the first search and again every few pages
